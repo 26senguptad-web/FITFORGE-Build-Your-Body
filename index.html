@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FITFORGE – Build Your Body. Master Your Strength.</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* FITFORGE styles – colour palette as CSS variables */
+:root{--bg:#0E0B0A;--bg2:#151110;--card:#1A1513;--bd:#2D2421;--tx:#F5EDE8;--mut:#9C8D86;--or:#FF6B35;--or2:#E5521F;--rgb:255,107,53;--bgrgb:14,11,10;--ok:#5FB894;--navy:#0E0B0A;
+--surf:color-mix(in srgb,var(--bg2),#fff 6%);--base:color-mix(in srgb,var(--bg2),#fff 3%);--m1:color-mix(in srgb,var(--card),#fff 12%);--m2:color-mix(in srgb,var(--m1),var(--or) 35%);--bd2:color-mix(in srgb,var(--bd),#fff 8%);--foot:color-mix(in srgb,var(--bg),#000 45%)}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--tx);font-family:'Poppins',sans-serif}
+h1,h2,h3,h4,h5,h6,.logo{font-family:'Montserrat',sans-serif;font-weight:800}
+.muted,.sub,.lead-text{color:var(--mut)}
+.navbar{background:rgba(var(--bgrgb),.88);border-bottom:1px solid var(--bd)}
+.logo{font-size:1.5rem;color:var(--tx);text-decoration:none;letter-spacing:1px}.logo span,.title span,h1 span{color:var(--or)}
+.nav-link{color:var(--mut)!important;transition:.2s}.nav-link:hover,.nav-link.active{color:var(--or)!important}
+.btn-orange{background:var(--or);border:0;color:var(--navy);font-weight:700;transition:.2s}.btn-orange:hover{background:var(--or2);color:var(--navy);transform:translateY(-2px)}
+.hero{padding:90px 0 70px;background:var(--bg)}
+.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.1;margin-bottom:1.2rem}
+.hero-img{height:420px;border-radius:16px;border:1px solid var(--bd);background:linear-gradient(135deg,var(--card),var(--bg2));display:flex;align-items:center;justify-content:center;background-size:cover;background-position:center}
+.hero-img i{font-size:8rem;color:var(--or)}
+.stats b{display:block;font:800 1.5rem Montserrat;color:var(--or)}.stats small{color:var(--mut)}
+.section{padding:80px 0}.alt{background:var(--bg2)}
+.title{text-align:center;font-size:clamp(1.6rem,3.5vw,2.4rem);margin-bottom:.6rem}.sub{text-align:center;margin-bottom:2rem}
+.ff-card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:1.5rem;height:100%;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:.25s}
+.ex-card:hover,.plan-card:hover,.tip-card:hover{transform:translateY(-5px);border-color:var(--or)}
+.ex-icon{width:100%;height:110px;border-radius:10px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:2.8rem;color:var(--or);margin-bottom:1rem}
+.badge-or{background:rgba(var(--rgb),.12);color:var(--or);font-weight:500}
+.filters .btn{margin:3px;border:1px solid var(--bd);color:var(--mut);border-radius:30px}
+.filters .btn.active,.filters .btn:hover{background:var(--or);color:var(--navy);border-color:var(--or)}
+/* Body map */
+.body-map{width:100%;max-width:300px;max-height:75vh}
+.body-map .base{fill:var(--base);stroke:var(--bd)}
+.body-map .m{fill:var(--m1);stroke:var(--bg);stroke-width:1.5;cursor:pointer;transition:.2s}
+.body-map .m:hover{fill:var(--m2)}.body-map .m.sel{fill:var(--or)}
+.form-control,.form-select{background:var(--bg2);border:1px solid var(--bd);color:var(--tx)}
+.form-control:focus,.form-select:focus{background:var(--bg2);color:var(--tx);border-color:var(--or);box-shadow:none}
+.result-num{font:800 2rem Montserrat;color:var(--or)}.result-num.ok{color:var(--ok)}
+.ff-modal{background:var(--card);border:1px solid var(--bd)}.ff-modal .modal-header{border-color:var(--bd)}
+.footer{background:var(--foot);padding:50px 0 25px;border-top:1px solid var(--bd)}
+.footer a{display:block;color:var(--mut);text-decoration:none;margin-bottom:6px}.footer a:hover{color:var(--or)}
+.footer a.soc{display:inline-block;margin-right:10px;font-size:1.3rem}
+.footer hr{border-color:var(--bd)}
+#toTop{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border:0;border-radius:50%;background:var(--or);color:var(--navy);display:none;z-index:99}
+@media(max-width:576px){.hero-img{height:260px}.hero-img i{font-size:5rem}.section{padding:55px 0}}
+
+/* ---- Premium refinements: hairline borders, sharp corners, restrained accent ---- */
+body{letter-spacing:.01em}
+.navbar{backdrop-filter:blur(10px)}
+.btn-orange{background:var(--tx);color:var(--navy);border-radius:2px;letter-spacing:.12em;font-size:.8rem;text-transform:uppercase;padding:.75rem 1.6rem}
+.btn-orange:hover{background:var(--or);color:var(--navy);transform:none}
+.btn-outline-light{border-radius:2px;letter-spacing:.12em;font-size:.8rem;text-transform:uppercase;padding:.75rem 1.6rem;border-color:var(--bd2)}
+.ff-card{border-radius:4px;box-shadow:none}
+.ex-card:hover,.plan-card:hover,.tip-card:hover{transform:none;border-color:var(--or)}
+.title{letter-spacing:.04em;font-weight:800}
+.title:after{content:"";display:block;width:48px;height:1px;background:var(--or);margin:14px auto 0}
+.hero h1{letter-spacing:-.01em;font-weight:900}
+.hero-img{border-radius:4px;background:radial-gradient(circle at 70% 30%,var(--surf),var(--bg));position:relative;overflow:hidden}
+.hero-img:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:48px 48px;opacity:.35}
+.hero-img span{position:relative;font:900 12rem Montserrat;color:transparent;-webkit-text-stroke:1px var(--or);letter-spacing:-.05em}
+.ex-icon{border-radius:2px;color:var(--or);border:1px solid var(--bd)}
+.badge-or,.filters .btn{border-radius:2px}
+.filters .btn{letter-spacing:.06em;font-size:.8rem}
+.stats b{color:var(--tx)}
+#toTop{border-radius:2px}
+@media(max-width:576px){.hero-img span{font-size:7rem}}
+
+.ex-img{width:100%;height:170px;object-fit:cover;border-radius:2px;border:1px solid var(--bd);background:var(--bg2);margin-bottom:1rem;display:block}
+#modalBody .ex-img{height:200px;margin-bottom:0}
+
+/* Muscle map polish */
+.map-stage{position:relative;border:1px solid var(--bd);border-radius:4px;background:radial-gradient(circle at 50% 35%,var(--surf),var(--bg2) 70%);padding:1.2rem 0;overflow:hidden}
+.map-stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:40px 40px;opacity:.25}
+.body-map{position:relative;max-width:320px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.body-map .base{fill:var(--base);stroke:var(--bd2);stroke-width:1}
+.body-map .m{fill:var(--m1);stroke:var(--bd2);stroke-width:1}
+.body-map .m.sel{fill:var(--or);stroke:var(--or2);filter:drop-shadow(0 0 6px rgba(var(--rgb),.55))}
+.mini-ex{background:var(--bg2);border:1px solid var(--bd);border-radius:4px;padding:.7rem;height:100%;cursor:pointer;transition:.2s}
+.mini-ex:hover{border-color:var(--or)}
+#muscleInfo .ex-img{height:130px;margin-bottom:.6rem}
+#muscleChips{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+
+/* ===== Interactive polish ===== */
+#pbar{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--or);transform:scaleX(0);transform-origin:0 50%;z-index:2000}
+.navbar{transition:background .3s,box-shadow .3s,padding .3s}.navbar.scrolled{background:rgba(var(--bgrgb),.96);box-shadow:0 8px 30px rgba(0,0,0,.45);padding-top:.35rem;padding-bottom:.35rem}
+.nav-link{position:relative}.nav-link:after{content:"";position:absolute;left:.5rem;right:.5rem;bottom:2px;height:1px;background:var(--or);transform:scaleX(0);transition:transform .3s}.nav-link:hover:after,.nav-link.active:after{transform:scaleX(1)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.btn-orange,.btn-outline-light{transition:background .25s,color .25s,border-color .25s,transform .2s,box-shadow .25s}
+.btn-orange:hover{box-shadow:0 8px 24px rgba(var(--rgb),.25);transform:translateY(-2px)}
+.btn-outline-light:hover{background:var(--or);border-color:var(--or);color:var(--navy)}
+.btn:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.hero{position:relative;overflow:hidden}.hero .container{position:relative}
+.hero:before{content:"";position:absolute;width:520px;height:520px;right:-120px;top:-140px;background:radial-gradient(circle,rgba(var(--rgb),.14),transparent 65%);animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-80px,60px) scale(1.15)}}
+.hero-img{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out,border-color .3s;animation:fadeIn 1s .2s both}.hero-img:hover{border-color:var(--or)}
+.hero-img span{transform:translateX(var(--mx,0px));transition:transform .3s}
+@keyframes fadeIn{from{opacity:0}}
+.ex-card,.plan-card,.tip-card{position:relative}
+.ex-card:hover,.plan-card:hover,.tip-card:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px rgba(var(--rgb),.25)}
+.ex-img:not(.ld){background:linear-gradient(90deg,var(--bg2) 25%,var(--surf) 50%,var(--bg2) 75%);background-size:200% 100%;animation:sh 1.3s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.ex-img{filter:saturate(.85);transition:filter .3s}.ex-card:hover .ex-img,.mini-ex:hover .ex-img{filter:saturate(1.1)}
+.mini-ex:hover{transform:translateY(-3px)}
+.ex-toolbar{display:flex;gap:10px;max-width:760px;margin:0 auto 1rem;flex-wrap:wrap}.search-wrap{position:relative;flex:1 1 260px}
+.search-wrap i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut)}.search-wrap input{padding-left:40px;border-radius:2px;height:100%}
+.ex-toolbar .form-select{width:auto;border-radius:2px}.ex-toolbar .btn.active{background:var(--or);color:var(--navy);border-color:var(--or)}
+.save-btn{position:absolute;top:1.1rem;right:1.1rem;z-index:2;width:34px;height:34px;border:1px solid var(--bd);border-radius:2px;background:rgba(var(--bgrgb),.75);color:var(--tx);backdrop-filter:blur(4px);transition:.2s}
+.save-btn:hover,.save-btn.on{color:var(--or);border-color:var(--or)}.save-btn.on{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.25)}}
+.swap{animation:swap .45s ease}@keyframes swap{from{opacity:0;transform:translateY(10px)}}
+.body-map .m{transition:fill .25s,filter .25s}.body-map .m.sel{animation:glow 2s ease-in-out infinite alternate}
+@keyframes glow{from{filter:drop-shadow(0 0 3px rgba(var(--rgb),.4))}to{filter:drop-shadow(0 0 10px rgba(var(--rgb),.85))}}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.macro-bar{display:flex;height:10px;gap:3px;margin-top:.9rem}.macro-bar i{display:block;height:100%;width:0;animation:grow 1s .2s cubic-bezier(.2,.7,.2,1) forwards}
+.macro-bar .p{background:var(--or)}.macro-bar .c{background:var(--ok)}.macro-bar .f{background:#6b7280}@keyframes grow{to{width:var(--w)}}
+.list-group-item{transition:.2s}.list-group-item.today{border-left:3px solid var(--or)!important;background:var(--surf)!important}
+.modal.fade .modal-dialog{transform:translateY(24px) scale(.98);transition:transform .35s cubic-bezier(.2,.7,.2,1)}.modal.show .modal-dialog{transform:none}
+#toTop{display:block!important;opacity:0;pointer-events:none;transform:translateY(12px);transition:.3s}#toTop.show{opacity:1;pointer-events:auto;transform:none}#toTop:hover{background:var(--tx)}
+@media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.macro-bar i{width:var(--w)}html{scroll-behavior:auto}}
+body,.navbar,.ff-card,.section,.footer{transition:background-color .4s,border-color .4s,color .4s}
+</style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90" tabindex="0">
+
+<div id="pbar"></div>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="mainNav"><div class="container">
+  <a class="navbar-brand logo" href="#home">FIT<span>FORGE</span></a>
+  <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+  <div class="collapse navbar-collapse" id="navMenu">
+    <ul class="navbar-nav mx-auto">
+      <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="#muscles">Muscle Guide</a></li>
+      <li class="nav-item"><a class="nav-link" href="#exercises">Exercises</a></li>
+      <li class="nav-item"><a class="nav-link" href="#calculator">Calorie Calculator</a></li>
+      <li class="nav-item"><a class="nav-link" href="#plans">Workout Plans</a></li>
+      <li class="nav-item"><a class="nav-link" href="#tips">Fitness Tips</a></li>
+    </ul>
+    <a href="#muscles" class="btn btn-orange">Get Started</a>
+  </div>
+</div></nav>
+
+<!-- HERO -->
+<header id="home" class="hero"><div class="container"><div class="row align-items-center g-5">
+  <div class="col-lg-6">
+    <h1>BUILD YOUR <span>BODY.</span><br>MASTER YOUR <span>STRENGTH.</span></h1>
+    <p class="lead-text">Discover the science of muscle building. Find the right exercises, understand your body and create a workout routine that works for you.</p>
+    <a href="#muscles" class="btn btn-orange btn-lg me-2 mb-2">EXPLORE MUSCLES</a>
+    <a href="#calculator" class="btn btn-outline-light btn-lg mb-2">CALCULATE CALORIES</a>
+    <div class="row mt-4 stats">
+      <div class="col-4"><b>12+</b><small>Muscle Groups</small></div>
+      <div class="col-4"><b>100+</b><small>Exercise Variations</small></div>
+      <div class="col-4"><b>Personal</b><small>Workout Guidance</small></div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <!-- To use a real photo, put your image file in the folder and set it as the background in .hero-img (style.css) -->
+    <div class="hero-img"><span>FF</span></div>
+  </div>
+</div></div></header>
+
+<!-- MUSCLE MAP -->
+<section id="muscles" class="section alt"><div class="container">
+  <h2 class="title">EXPLORE YOUR <span>MUSCLES</span></h2>
+  <p class="sub">Select a muscle group to discover the exercises that help you train and develop it.</p>
+  <div class="row g-4">
+    <div class="col-lg-5 text-center">
+      <div class="btn-group mb-3">
+        <button class="btn btn-orange" id="btnFront">Front View</button>
+        <button class="btn btn-outline-light" id="btnBack">Back View</button>
+      </div>
+      <div class="map-stage"><svg id="bodyMap" viewBox="0 0 200 400" class="body-map" role="img" aria-label="Muscle map"></svg></div>
+      <p class="small muted mt-3 mb-2">Tap the body or choose a muscle below</p><div class="filters" id="muscleChips"></div>
+    </div>
+    <div class="col-lg-7"><div class="ff-card" id="muscleInfo"><h3>Select a muscle</h3><p class="muted">Click a highlighted area on the body to see its function and best exercises.</p></div></div>
+  </div>
+</div></section>
+
+<!-- EXERCISE LIBRARY -->
+<section id="exercises" class="section"><div class="container">
+  <h2 class="title">FIND YOUR PERFECT <span>EXERCISE</span></h2>
+  <div class="ex-toolbar">
+    <div class="search-wrap"><i class="bi bi-search"></i><input id="exSearch" class="form-control" placeholder="Search exercises or equipment…" oninput="showExercises()" autocomplete="off"></div>
+    <select id="exDiff" class="form-select" onchange="showExercises()"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+    <button id="exSavedBtn" class="btn btn-outline-light" onclick="toggleSavedOnly()"><i class="bi bi-bookmark-heart"></i> Saved <span id="savedCount">0</span></button>
+  </div>
+  <div class="filters text-center mb-2" id="filters"></div>
+  <p class="text-center small muted mb-4" id="exCount"></p>
+  <div class="row g-4" id="exerciseGrid"></div>
+</div></section>
+
+<!-- CALORIE CALCULATOR -->
+<section id="calculator" class="section alt"><div class="container">
+  <h2 class="title">KNOW YOUR DAILY <span>CALORIE NEEDS</span></h2>
+  <p class="sub">Calculate your daily energy requirements and understand how many calories your body needs.</p>
+  <div class="row g-4">
+    <div class="col-lg-5"><form class="ff-card" id="calcForm" novalidate>
+      <div class="row g-3">
+        <div class="col-6"><label class="form-label">Age (years)</label><input type="number" class="form-control" id="age"></div>
+        <div class="col-6"><label class="form-label">Gender</label><select class="form-select" id="gender"><option value="">Select</option><option value="male">Male</option><option value="female">Female</option></select></div>
+        <div class="col-6"><label class="form-label">Height (cm)</label><input type="number" class="form-control" id="height"></div>
+        <div class="col-6"><label class="form-label">Weight (kg)</label><input type="number" class="form-control" id="weight"></div>
+        <div class="col-12"><label class="form-label">Activity Level</label><select class="form-select" id="activity"><option value="">Select</option>
+          <option value="1.2">Sedentary – Little or no exercise</option><option value="1.375">Lightly Active – 1–3 days/week</option>
+          <option value="1.55">Moderately Active – 3–5 days/week</option><option value="1.725">Very Active – 6–7 days/week</option>
+          <option value="1.9">Extremely Active – Intense activity or physical job</option></select></div>
+        <div class="col-12"><label class="form-label">Fitness Goal</label><select class="form-select" id="goal"><option value="">Select</option><option value="lose">Lose Weight</option><option value="maintain">Maintain Weight</option><option value="gain">Gain Muscle</option></select></div>
+      </div>
+      <div id="calcError" class="text-danger mt-3 small"></div>
+      <button class="btn btn-orange mt-3 me-2">Calculate</button><button type="button" class="btn btn-outline-light mt-3" id="resetBtn">Reset</button>
+    </form></div>
+    <div class="col-lg-7"><div id="calcResults" class="row g-3"><div class="col-12"><div class="ff-card muted">Your results will appear here after you submit valid details.</div></div></div>
+      <p class="small muted mt-3">Calorie calculations are estimates and not medical advice. If you have a medical condition or special dietary needs, consult a professional.</p></div>
+  </div>
+</div></section>
+
+<!-- WORKOUT PLANS -->
+<section id="plans" class="section"><div class="container">
+  <h2 class="title">CHOOSE YOUR WORKOUT <span>SPLIT</span></h2>
+  <p class="sub">Adjust frequency and volume to your own recovery and experience.</p>
+  <div class="row g-4" id="planGrid"></div>
+</div></section>
+
+<!-- TIPS -->
+<section id="tips" class="section alt"><div class="container">
+  <h2 class="title">TRAIN SMARTER. <span>GROW STRONGER.</span></h2>
+  <div class="row g-4" id="tipGrid"></div>
+</div></section>
+
+<!-- FOOTER -->
+<footer class="footer"><div class="container"><div class="row g-4">
+  <div class="col-md-5"><div class="logo mb-2">FIT<span>FORGE</span></div><p class="muted">Your guide to smarter training, stronger muscles and a healthier lifestyle.</p>
+    <a href="#" class="soc"><i class="bi bi-instagram"></i></a><a href="#" class="soc"><i class="bi bi-youtube"></i></a><a href="#" class="soc"><i class="bi bi-twitter-x"></i></a><a href="#" class="soc"><i class="bi bi-facebook"></i></a></div>
+  <div class="col-6 col-md-3"><h6>Quick Links</h6><a href="#home">Home</a><a href="#muscles">Muscle Guide</a><a href="#exercises">Exercises</a><a href="#calculator">Calorie Calculator</a><a href="#plans">Workout Plans</a></div>
+  <div class="col-6 col-md-4"><h6>Resources</h6><a href="#tips">Fitness Tips</a><a href="#exercises">Exercise Guide</a><a href="#home">About Us</a><a href="#home">Contact</a></div>
+</div><hr><p class="text-center muted small mb-1">© 2026 FITFORGE. All Rights Reserved.</p><p class="text-center muted small mb-0">Exercise images: free-exercise-db (public domain).</p></div></footer>
+
+<!-- SHARED MODAL (exercise details + workout plans) -->
+<div class="modal fade" id="infoModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content ff-modal">
+  <div class="modal-header"><h5 class="modal-title" id="modalTitle"></h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body" id="modalBody"></div></div></div></div>
+
+<button id="toTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* FITFORGE script – data first, then features */
+
+// ---------- EXERCISE DATA: name|group|equipment|difficulty|sets|reps|instructions ----------
+const exercises = `Barbell Bench Press|Chest|Barbell, bench|Intermediate|4|6-10|Lie flat, feet planted. Lower the bar to mid-chest, press up without bouncing.
+Incline Dumbbell Press|Chest|Dumbbells, incline bench|Intermediate|3|8-12|Set bench to about 30°. Press dumbbells up and slightly together, control the way down.
+Dumbbell Fly|Chest|Dumbbells, bench|Beginner|3|10-15|Slight elbow bend. Open arms wide until a chest stretch, then hug the weights back up.
+Cable Chest Fly|Chest|Cable machine|Beginner|3|12-15|Step forward, soft elbows. Bring handles together in front of your chest and squeeze.
+Push-ups|Chest|Bodyweight|Beginner|3|8-20|Body in a straight line. Lower chest to the floor, elbows about 45° from the body.
+Lat Pulldown|Back|Cable machine|Beginner|3|8-12|Grip wider than shoulders. Pull the bar to upper chest, leading with elbows.
+Pull-ups|Back|Pull-up bar|Advanced|3|5-10|Hang fully, pull chest toward the bar, lower slowly. Use bands if needed.
+Barbell Rows|Back|Barbell|Intermediate|4|6-10|Hinge at hips, flat back. Pull the bar to your lower ribs, squeeze shoulder blades.
+Seated Cable Rows|Back|Cable machine|Beginner|3|10-12|Sit tall. Pull the handle to your stomach without leaning back excessively.
+Deadlift|Back|Barbell|Advanced|3|4-6|Bar over mid-foot, neutral spine. Push the floor away and lock out hips and knees together.
+Shoulder Press|Shoulders|Dumbbells or barbell|Intermediate|3|8-10|Press overhead from shoulder height, ribs down, avoid arching your back.
+Lateral Raises|Shoulders|Dumbbells|Beginner|3|12-15|Raise arms out to shoulder height with soft elbows. Use light weight, no swinging.
+Front Raises|Shoulders|Dumbbells or plate|Beginner|3|10-12|Lift weight in front to shoulder height, lower under control.
+Rear Delt Fly|Shoulders|Dumbbells or machine|Beginner|3|12-15|Hinge forward, raise arms out to the sides, squeeze rear shoulders.
+Face Pulls|Shoulders|Cable, rope|Beginner|3|12-15|Pull the rope toward your face with elbows high, rotating hands outward.
+Barbell Curl|Biceps|Barbell|Beginner|3|8-12|Elbows pinned to sides. Curl up and lower slowly without swinging.
+Dumbbell Curl|Biceps|Dumbbells|Beginner|3|10-12|Alternate arms, rotate palms up as you curl, full range of motion.
+Hammer Curl|Biceps|Dumbbells|Beginner|3|10-12|Palms facing each other throughout. Keep elbows still.
+Preacher Curl|Biceps|Preacher bench, bar|Intermediate|3|8-12|Upper arms flat on pad. Lower fully but stop short of locking out hard.
+Tricep Pushdown|Triceps|Cable machine|Beginner|3|10-15|Elbows at your sides. Push down to full extension, control the return.
+Skull Crushers|Triceps|EZ bar, bench|Intermediate|3|8-12|Lower the bar toward your forehead by bending only the elbows, then extend.
+Overhead Tricep Extension|Triceps|Dumbbell or cable|Beginner|3|10-12|Hold weight overhead, lower behind head, keep elbows pointing forward.
+Close-Grip Bench Press|Triceps|Barbell, bench|Intermediate|3|6-10|Hands shoulder-width. Keep elbows tucked and press up.
+Crunches|Abs|Bodyweight|Beginner|3|15-20|Curl shoulders off the floor, don't pull on your neck.
+Hanging Leg Raises|Abs|Pull-up bar|Advanced|3|8-12|Hang still, raise legs with control, avoid swinging. Bend knees to make it easier.
+Plank|Abs|Bodyweight|Beginner|3|30-60 sec|Forearms down, body straight, squeeze abs and glutes, breathe steadily.
+Bicycle Crunches|Abs|Bodyweight|Beginner|3|20 total|Bring opposite elbow to knee while extending the other leg, slowly.
+Squats|Quadriceps|Barbell or bodyweight|Intermediate|4|6-10|Feet shoulder-width, chest up. Sit down until thighs are parallel, drive up through heels.
+Leg Press|Quadriceps|Leg press machine|Beginner|3|10-12|Feet shoulder-width, lower until knees about 90°, don't lock knees at the top.
+Leg Extensions|Quadriceps|Machine|Beginner|3|12-15|Extend legs fully, pause, lower slowly.
+Bulgarian Split Squats|Quadriceps|Dumbbells, bench|Advanced|3|8-10|Rear foot on bench. Lower straight down, front knee tracks over toes.
+Romanian Deadlift|Hamstrings|Barbell or dumbbells|Intermediate|3|8-12|Soft knees, push hips back, lower weight along legs until a hamstring stretch.
+Leg Curls|Hamstrings|Machine|Beginner|3|10-15|Curl heels toward glutes, hips pressed down, control the return.
+Good Mornings|Hamstrings|Barbell|Advanced|3|8-12|Bar on upper back, hinge at hips with flat back. Start light.
+Hip Thrusts|Glutes|Barbell, bench|Intermediate|3|8-12|Upper back on bench, drive hips up, squeeze glutes at the top.
+Glute Bridges|Glutes|Bodyweight|Beginner|3|12-15|Lie on back, knees bent, lift hips and squeeze glutes for a second.
+Lunges|Glutes|Bodyweight or dumbbells|Beginner|3|10 per leg|Step forward, lower back knee toward floor, push through front heel.
+Standing Calf Raises|Calves|Machine or bodyweight|Beginner|4|12-20|Rise high on toes, pause, lower to a full stretch.
+Seated Calf Raises|Calves|Machine|Beginner|3|12-20|Knees at 90°, press through the balls of your feet, slow lowering.
+Wrist Curls|Forearms|Dumbbells|Beginner|3|12-15|Forearms on thighs, palms up, curl the wrists up and down.
+Reverse Wrist Curls|Forearms|Dumbbells|Beginner|3|12-15|Same as wrist curls with palms down; use light weight.
+Farmer's Walk|Forearms|Heavy dumbbells|Beginner|3|30-40 m|Stand tall, grip heavy weights and walk with short, controlled steps.`
+  .split("\n").map(line => {
+    const [name, group, equipment, difficulty, sets, reps, how] = line.split("|");
+    return { name, group, equipment, difficulty, sets, reps, how };
+  });
+
+// Exercise photos: free-exercise-db (public domain). Folder names in the same order as the list above.
+const imageFolders = "Barbell_Bench_Press_-_Medium_Grip Incline_Dumbbell_Press Dumbbell_Flyes Cable_Crossover Pushups Wide-Grip_Lat_Pulldown Pullups Bent_Over_Barbell_Row Seated_Cable_Rows Barbell_Deadlift Dumbbell_Shoulder_Press Side_Lateral_Raise Front_Dumbbell_Raise Reverse_Flyes Face_Pull Barbell_Curl Dumbbell_Alternate_Bicep_Curl Hammer_Curls Preacher_Curl Triceps_Pushdown EZ-Bar_Skullcrusher Cable_Rope_Overhead_Triceps_Extension Close-Grip_Barbell_Bench_Press Crunches Hanging_Leg_Raise Plank Air_Bike Barbell_Squat Leg_Press Leg_Extensions Split_Squat_with_Dumbbells Romanian_Deadlift Lying_Leg_Curls Good_Morning Barbell_Hip_Thrust Barbell_Glute_Bridge Dumbbell_Lunges Standing_Calf_Raises Seated_Calf_Raise Seated_Dumbbell_Palms-Up_Wrist_Curl Seated_Dumbbell_Palms-Down_Wrist_Curl Farmers_Walk".split(" ");
+const IMAGE_BASE = "https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/";
+exercises.forEach((e, i) => e.image = IMAGE_BASE + imageFolders[i] + "/");
+
+// ---------- MUSCLE MAP DATA ----------
+// group = which exercise group it uses; shapes = [centerX, centerY, radiusX, radiusY, mirror?]
+const muscles = {
+  chest:{name:"Chest",group:"Chest",desc:"The pectorals push your arms forward and upward – key for pressing movements.",shape:[84,98,16,12,1,0]},
+  fdelt:{name:"Front Deltoids",group:"Shoulders",desc:"The front of the shoulder lifts your arms forward and assists pressing.",shape:[61,84,9,11,1,0]},
+  biceps:{name:"Biceps",group:"Biceps",desc:"Bend the elbow and rotate the forearm – used in pulling and curling.",shape:[51,112,7,17,1,8]},
+  forearms:{name:"Forearms",group:"Forearms",desc:"Control wrist and finger movement and build grip strength.",shape:[43,165,6.5,21,1,5]},
+  abs:{name:"Abs",group:"Abs",desc:"Stabilise the spine and flex the trunk; essential for core strength.",shape:[100,152,11,28,0,0]},
+  quads:{name:"Quadriceps",group:"Quadriceps",desc:"Extend the knee; the main driver in squats, lunges and jumping.",shape:[85,247,12,43,1,0]},
+  calvesF:{name:"Calves",group:"Calves",desc:"Point the toes and support walking, running and jumping.",shape:[84,338,8,33,1,0]},
+  traps:{name:"Trapezius",group:"Back",desc:"Raise and stabilise the shoulder blades and support the neck.",shape:[100,84,22,15,0,0]},
+  rdelt:{name:"Rear Deltoids",group:"Shoulders",desc:"The back of the shoulder pulls arms backward and supports posture.",shape:[61,84,9,11,1,0]},
+  lats:{name:"Lats",group:"Back",desc:"Large back muscles that pull your arms down and back – give back width.",shape:[83,128,14,26,1,0]},
+  triceps:{name:"Triceps",group:"Triceps",desc:"Straighten the elbow; make up about two-thirds of upper arm size.",shape:[51,112,7,17,1,8]},
+  lower:{name:"Lower Back",group:"Back",desc:"Support the spine and help you stay upright and lift safely.",shape:[100,176,13,14,0,0]},
+  glutes:{name:"Glutes",group:"Glutes",desc:"Extend the hips; power for squatting, climbing and sprinting.",shape:[87,212,14,13,1,0]},
+  hams:{name:"Hamstrings",group:"Hamstrings",desc:"Bend the knee and extend the hip at the back of the thigh.",shape:[85,260,12,35,1,0]},
+  calvesB:{name:"Calves",group:"Calves",desc:"Point the toes and support walking, running and jumping.",shape:[84,338,8,33,1,0]}
+};
+const views = {
+  front:["chest","fdelt","biceps","forearms","abs","quads","calvesF"],
+  back:["traps","rdelt","lats","triceps","lower","glutes","hams","calvesB"]
+};
+let currentView = "front";
+
+// Draw the SVG body: outline first, then clickable muscle shapes on top
+const limbs = `<rect class="base" x="38" y="72" width="21" height="64" rx="10" transform="rotate(8 48 104)"/>
+  <rect class="base" x="30" y="134" width="18" height="64" rx="9" transform="rotate(5 39 166)"/>
+  <rect class="base" x="72" y="196" width="27" height="102" rx="13"/><rect class="base" x="74" y="296" width="21" height="90" rx="10"/>`;
+const bodyOutline = `<ellipse class="base" cx="100" cy="32" rx="15" ry="19"/><rect class="base" x="93" y="46" width="14" height="16" rx="5"/>
+  <path class="base" d="M62 72 Q100 58 138 72 Q147 110 130 150 L124 202 L76 202 L70 150 Q53 110 62 72Z"/>
+  ${limbs}<g transform="translate(200 0) scale(-1 1)">${limbs}</g>`;
+
+function drawBody(view) {
+  currentView = view;
+  let svg = bodyOutline;
+  views[view].forEach(id => {
+    const [x, y, rx, ry, mirror, rot] = muscles[id].shape;
+    const part = (cx, r) => `<ellipse class="m" data-id="${id}" cx="${cx}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${r} ${cx} ${y})"><title>${muscles[id].name}</title></ellipse>`;
+    svg += part(x, rot);
+    if (mirror) svg += part(200 - x, -rot);
+  });
+  document.getElementById("bodyMap").innerHTML = svg;
+  document.querySelectorAll(".m").forEach(el => el.addEventListener("click", () => selectMuscle(el.dataset.id)));
+  // Quick-select buttons under the body (also handy on mobile)
+  const chips = document.getElementById("muscleChips");
+  chips.innerHTML = views[view].map(id => `<button class="btn" data-chip="${id}">${muscles[id].name}</button>`).join("");
+  chips.querySelectorAll(".btn").forEach(b => b.addEventListener("click", () => selectMuscle(b.dataset.chip)));
+  document.getElementById("btnFront").className = "btn " + (view === "front" ? "btn-orange" : "btn-outline-light");
+  document.getElementById("btnBack").className = "btn " + (view === "back" ? "btn-orange" : "btn-outline-light");
+}
+
+// Highlight a muscle and show its info + exercises with photos
+function selectMuscle(id) {
+  document.querySelectorAll(".m").forEach(el => el.classList.toggle("sel", el.dataset.id === id));
+  document.querySelectorAll("#muscleChips .btn").forEach(b => b.classList.toggle("active", b.dataset.chip === id));
+  const m = muscles[id];
+  const list = exercises.filter(e => e.group === m.group);
+  document.getElementById("muscleInfo").innerHTML = `<div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <h3 class="mb-1" style="color:var(--or)">${m.name}</h3><span class="badge badge-or">${list.length} exercises</span></div>
+    <p class="muted">${m.desc}</p>
+    <div class="row g-3">${list.map(e => `<div class="col-sm-6 col-xl-4"><div class="mini-ex" onclick="openExercise('${e.name.replace(/'/g, "\\'")}')">
+      <img class="ex-img" loading="lazy" src="${e.image}0.jpg" alt="${e.name}" onerror="this.style.display='none'">
+      <b>${e.name}</b><div class="small muted">${e.sets} sets × ${e.reps}</div><div class="small muted">${e.equipment}</div>
+      <span class="badge badge-or mt-1">${e.difficulty}</span></div></div>`).join("")}</div>`;
+}
+document.getElementById("btnFront").onclick = () => { drawBody("front"); selectMuscle(views.front[0]); };
+document.getElementById("btnBack").onclick = () => { drawBody("back"); selectMuscle(views.back[0]); };
+drawBody("front");
+selectMuscle("chest"); // start with a muscle selected so the panel is never empty
+
+// ---------- EXERCISE LIBRARY ----------
+const groups = ["All", "Chest", "Back", "Shoulders", "Biceps", "Triceps", "Forearms", "Abs", "Quadriceps", "Hamstrings", "Glutes", "Calves"];
+const icons = {Chest:"bi-heart-pulse",Back:"bi-arrows-collapse",Shoulders:"bi-arrows-expand",Biceps:"bi-lightning",Triceps:"bi-lightning-fill",Forearms:"bi-hand-index",Abs:"bi-grid-3x3",Quadriceps:"bi-person-walking",Hamstrings:"bi-person-walking",Glutes:"bi-person-arms-up",Calves:"bi-arrow-up-circle"};
+
+let exGroup = "All", savedOnly = false;
+const saved = new Set((() => { try { return JSON.parse(localStorage.getItem("ff_saved") || "[]"); } catch (e) { return []; } })());
+function showExercises(group) {
+  if (group) exGroup = group;
+  const q = exSearch.value.trim().toLowerCase(), d = exDiff.value;
+  document.querySelectorAll("#filters .btn").forEach(b => b.classList.toggle("active", b.textContent === exGroup));
+  const list = exercises.filter(e => (exGroup === "All" || e.group === exGroup) && (!d || e.difficulty === d) && (!savedOnly || saved.has(e.name)) && (!q || (e.name + " " + e.equipment + " " + e.group).toLowerCase().includes(q)));
+  exCount.textContent = list.length + " exercise" + (list.length === 1 ? "" : "s");
+  document.getElementById("exerciseGrid").innerHTML = list.length ? list.map(e => `<div class="col-sm-6 col-lg-4 col-xl-3"><div class="ff-card ex-card">
+    <button class="save-btn${saved.has(e.name) ? " on" : ""}" aria-label="Save ${e.name}" onclick="toggleSave(this,'${e.name.replace(/'/g, "\\'")}')"><i class="bi ${saved.has(e.name) ? "bi-bookmark-heart-fill" : "bi-bookmark-heart"}"></i></button>
+    <img class="ex-img" loading="lazy" src="${e.image}0.jpg" alt="${e.name}" onerror="this.style.display='none'">
+    <h5>${e.name}</h5><span class="badge badge-or">${e.group}</span> <span class="badge bg-secondary">${e.difficulty}</span>
+    <p class="small muted mt-2 mb-1">${e.equipment} • ${e.sets} sets × ${e.reps}</p><p class="small">${e.how}</p>
+    <button class="btn btn-sm btn-outline-light" onclick="openExercise('${e.name.replace(/'/g, "\\'")}')">VIEW DETAILS</button></div></div>`).join("")
+    : `<div class="col-12"><div class="ff-card muted text-center py-5"><i class="bi bi-search fs-1 d-block mb-2"></i>No exercises match. Try clearing a filter.</div></div>`;
+}
+function toggleSave(btn, name) {
+  const on = !saved.has(name); on ? saved.add(name) : saved.delete(name);
+  try { localStorage.setItem("ff_saved", JSON.stringify([...saved])); } catch (e) {}
+  btn.classList.toggle("on", on); btn.firstElementChild.className = "bi " + (on ? "bi-bookmark-heart-fill" : "bi-bookmark-heart");
+  savedCount.textContent = saved.size; if (savedOnly && !on) showExercises();
+}
+function toggleSavedOnly() { savedOnly = !savedOnly; exSavedBtn.classList.toggle("active", savedOnly); showExercises(); }
+document.getElementById("filters").innerHTML = groups.map(g => `<button class="btn" onclick="showExercises('${g}')">${g}</button>`).join("");
+showExercises("All"); savedCount.textContent = saved.size;
+
+// Shared modal helper
+function openModal(title, html) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = html;
+  new bootstrap.Modal(document.getElementById("infoModal")).show();
+}
+function openExercise(name) {
+  const e = exercises.find(x => x.name === name);
+  openModal(e.name, `<div class="row g-2 mb-3"><div class="col-6"><img class="ex-img" src="${e.image}0.jpg" alt="${e.name} start"></div><div class="col-6"><img class="ex-img" src="${e.image}1.jpg" alt="${e.name} finish"></div></div><p><b>Target:</b> ${e.group} &nbsp; <b>Level:</b> ${e.difficulty} &nbsp; <b>Equipment:</b> ${e.equipment}</p>
+    <p><b>Recommended:</b> ${e.sets} sets × ${e.reps}</p><h6>How to do it</h6><p>${e.how}</p>
+    <h6>Form tips</h6><ul class="muted"><li>Warm up with a lighter set first.</li><li>Move with control – avoid using momentum.</li><li>Breathe steadily and stop if you feel sharp pain.</li><li>Start light and add weight only when form stays clean.</li></ul>`);
+}
+
+// ---------- CALORIE CALCULATOR (Mifflin-St Jeor) ----------
+const goalInfo = {
+  lose:{label:"Lose Weight", adj:-400, note:"about 300–500 kcal below maintenance"},
+  maintain:{label:"Maintain Weight", adj:0, note:"roughly equal to maintenance"},
+  gain:{label:"Gain Muscle", adj:250, note:"about 200–300 kcal above maintenance"}
+};
+const PROTEIN_MIN = 1.6, PROTEIN_MAX = 2.0; // g per kg – easy to change
+
+document.getElementById("calcForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const age = parseFloat(age_.value), height = parseFloat(height_.value), weight = parseFloat(weight_.value);
+  const gender = gender_.value, activity = parseFloat(activity_.value), goal = goal_.value;
+  const err = document.getElementById("calcError");
+  // Validation – show a helpful message and stop
+  if (isNaN(age) || isNaN(height) || isNaN(weight) || !gender || isNaN(activity) || !goal) return err.textContent = "Please fill in all fields.";
+  if (age < 15 || age > 80) return err.textContent = "Age must be between 15 and 80 years.";
+  if (height < 120 || height > 230) return err.textContent = "Height must be between 120 and 230 cm.";
+  if (weight < 30 || weight > 250) return err.textContent = "Weight must be between 30 and 250 kg.";
+  err.textContent = "";
+  const bmr = 10 * weight + 6.25 * height - 5 * age + (gender === "male" ? 5 : -161);
+  const tdee = bmr * activity, g = goalInfo[goal], target = tdee + g.adj;
+  const card = (label, val, cls = "") => `<div class="col-sm-6"><div class="ff-card"><small class="muted">${label}</small><div class="result-num ${cls}">${val}</div></div></div>`;
+  document.getElementById("calcResults").innerHTML =
+    card("BMR (kcal/day)", Math.round(bmr)) + card("TDEE (kcal/day)", Math.round(tdee)) +
+    card("Recommended Daily Calories", Math.round(target) + " kcal", "ok") +
+    card("Suggested Protein", Math.round(weight * PROTEIN_MIN) + "–" + Math.round(weight * PROTEIN_MAX) + " g") +
+    `<div class="col-12"><div class="ff-card"><b>Goal: ${g.label}</b><p class="muted mb-0">Your target is ${g.note}. Protein uses ${PROTEIN_MIN}–${PROTEIN_MAX} g per kg, a common range for healthy adults doing resistance training. These are estimates – adjust based on your progress.</p></div></div>`;
+});
+// Short aliases for the inputs
+const age_ = document.getElementById("age"), height_ = document.getElementById("height"), weight_ = document.getElementById("weight"),
+      gender_ = document.getElementById("gender"), activity_ = document.getElementById("activity"), goal_ = document.getElementById("goal");
+document.getElementById("resetBtn").onclick = () => {
+  document.getElementById("calcForm").reset();
+  document.getElementById("calcError").textContent = "";
+  document.getElementById("calcResults").innerHTML = `<div class="col-12"><div class="ff-card muted">Your results will appear here after you submit valid details.</div></div>`;
+};
+
+// ---------- WORKOUT PLANS ----------
+const plans = [
+  {name:"Push / Pull / Legs", days:"3–6 days/week", muscles:"Push: Chest, Shoulders, Triceps • Pull: Back, Biceps, Rear Delts • Legs: Quads, Hamstrings, Glutes, Calves",
+   ex:"Bench Press, Shoulder Press, Pushdowns / Pulldowns, Rows, Curls / Squats, RDL, Calf Raises", vol:"3–4 exercises per muscle, 3 sets × 8–12 reps",
+   week:["Mon: Push","Tue: Pull","Wed: Legs","Thu: Push","Fri: Pull","Sat: Legs","Sun: Rest"]},
+  {name:"Upper / Lower", days:"4 days/week", muscles:"Upper: Chest, Back, Shoulders, Arms • Lower: Quads, Hamstrings, Glutes, Calves",
+   ex:"Incline Press, Rows, Lateral Raises, Curls / Squats, Leg Curls, Hip Thrusts, Calf Raises", vol:"5–6 exercises per session, 3 sets × 6–12 reps",
+   week:["Mon: Upper","Tue: Lower","Wed: Rest","Thu: Upper","Fri: Lower","Sat: Optional cardio","Sun: Rest"]},
+  {name:"Bro Split", days:"5 days/week", muscles:"One main muscle group per day",
+   ex:"Chest: Bench, Flys • Back: Pulldowns, Rows • Shoulders: Press, Raises • Arms: Curls, Pushdowns • Legs: Squats, Leg Curls", vol:"4–5 exercises, 3–4 sets × 8–12 reps",
+   week:["Mon: Chest","Tue: Back","Wed: Shoulders","Thu: Arms","Fri: Legs","Sat: Optional cardio or recovery","Sun: Rest"]},
+  {name:"Full Body (Beginner)", days:"3 days/week", muscles:"All major muscle groups each session",
+   ex:"Squats, Push-ups or Bench Press, Lat Pulldown, Shoulder Press, Plank", vol:"5–6 exercises, 2–3 sets × 8–12 reps",
+   week:["Mon: Full Body","Tue: Rest","Wed: Full Body","Thu: Rest","Fri: Full Body","Sat: Light activity","Sun: Rest"]}
+];
+document.getElementById("planGrid").innerHTML = plans.map((p, i) => `<div class="col-md-6 col-xl-3"><div class="ff-card plan-card">
+  <h4>${p.name}</h4><span class="badge badge-or mb-2">${p.days}</span><p class="small muted">${p.muscles}</p>
+  <p class="small"><b>Example:</b> ${p.ex}</p><p class="small"><b>Sets/Reps:</b> ${p.vol}</p>
+  <button class="btn btn-orange btn-sm" onclick="openPlan(${i})">VIEW PLAN</button></div></div>`).join("");
+function openPlan(i) {
+  const p = plans[i];
+  const TODAY = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date().getDay()];
+  openModal(p.name, `<ul class="list-group mb-3">${p.week.map(d => `<li class="list-group-item${d.startsWith(TODAY) ? " today" : ""}" style="background:var(--bg2);color:var(--tx);border-color:var(--bd)">${d}${d.startsWith(TODAY) ? '<span class="badge badge-or float-end">TODAY</span>' : ""}</li>`).join("")}</ul>
+    <p class="small"><b>Volume:</b> ${p.vol}</p><p class="small muted">Adjust frequency and volume to your own recovery and experience. Rest days are part of the plan.</p>`);
+}
+
+// ---------- FITNESS TIPS ----------
+const tips = [
+  ["bi-graph-up-arrow","Progressive Overload","Gradually add weight, reps or sets over time so your muscles keep adapting."],
+  ["bi-check2-circle","Proper Exercise Form","Good technique targets the right muscle and lowers injury risk. Quality beats heavy weight."],
+  ["bi-egg-fried","Importance of Protein","Protein supplies the building blocks for muscle repair. Spread it across your meals."],
+  ["bi-moon-stars","Sleep and Recovery","Muscles grow while you rest. Aim for 7–9 hours of sleep and take rest days."],
+  ["bi-droplet","Hydration","Even mild dehydration can reduce performance. Sip water through the day and during workouts."],
+  ["bi-calendar-check","Consistency","Results come from showing up week after week. A simple plan you follow beats a perfect one you skip."]
+];
+document.getElementById("tipGrid").innerHTML = tips.map(t => `<div class="col-md-6 col-lg-4"><div class="ff-card tip-card">
+  <i class="bi ${t[0]}" style="font-size:2rem;color:var(--or)"></i><h5 class="mt-2">${t[1]}</h5><p class="muted mb-0">${t[2]}</p></div></div>`).join("");
+
+// ---------- BACK TO TOP ----------
+const toTop = document.getElementById("toTop");
+window.addEventListener("scroll", () => toTop.style.display = window.scrollY > 400 ? "block" : "none");
+toTop.onclick = () => window.scrollTo({top: 0, behavior: "smooth"});
+
+
+// ---------- INTERACTIVE POLISH ----------
+document.addEventListener("load", e => { if (e.target.classList && e.target.classList.contains("ex-img")) e.target.classList.add("ld"); }, true);
+const pbar = document.getElementById("pbar"), nav = document.getElementById("mainNav");
+function onScroll() {
+  const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+  pbar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  nav.classList.toggle("scrolled", scrollY > 30); toTop.classList.toggle("show", scrollY > 400);
+}
+addEventListener("scroll", onScroll, {passive: true}); onScroll();
+
+// Reveal-on-scroll (staggered); also picks up cards added later by the grids
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return; const el = en.target; io.unobserve(el); el.classList.add("in");
+  setTimeout(() => { el.classList.remove("rv", "in"); el.style.transitionDelay = ""; }, 1300);
+}), {threshold: .1});
+function reveal() {
+  document.querySelectorAll(".ff-card,.title,.sub,.hero h1,.hero .lead-text,.stats,.ex-toolbar").forEach(el => {
+    if (el.dataset.rv) return; el.dataset.rv = 1;
+    const host = el.closest("[class*=col-]") || el, i = [...host.parentElement.children].indexOf(host);
+    el.style.transitionDelay = Math.min(i, 8) * 70 + "ms"; el.classList.add("rv"); io.observe(el);
+  });
+}
+reveal(); new MutationObserver(reveal).observe(document.body, {childList: true, subtree: true});
+
+// Count-up numbers (hero stats + calculator results)
+function countUp(el) {
+  const txt = el.textContent, nums = txt.match(/\d+/g); if (!nums) return; const t0 = performance.now();
+  (function f(t) { const p = Math.min((t - t0) / 1000, 1), e = 1 - Math.pow(1 - p, 3); let k = 0;
+    el.textContent = txt.replace(/\d+/g, () => Math.round(nums[k++] * e)); if (p < 1) requestAnimationFrame(f); })(t0);
+}
+document.querySelectorAll(".stats b").forEach(b => { if (/^\d/.test(b.textContent)) countUp(b); });
+
+// Hero tilt
+const hi = document.querySelector(".hero-img");
+hi.addEventListener("pointermove", e => { const r = hi.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  hi.style.setProperty("--rx", -y * 8 + "deg"); hi.style.setProperty("--ry", x * 10 + "deg"); hi.style.setProperty("--mx", x * 30 + "px"); });
+hi.addEventListener("pointerleave", () => ["--rx", "--ry"].forEach(v => hi.style.setProperty(v, "0deg")) || hi.style.setProperty("--mx", "0px"));
+
+// Smooth swap when a muscle is picked
+const _sm = selectMuscle;
+selectMuscle = function (id) { _sm(id); const p = document.getElementById("muscleInfo"); p.classList.remove("swap"); void p.offsetWidth; p.classList.add("swap"); };
+
+// Calculator: shake on error, animated results + macro split
+document.getElementById("calcForm").addEventListener("submit", () => {
+  const f = document.getElementById("calcForm"), res = document.getElementById("calcResults");
+  if (document.getElementById("calcError").textContent) { f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); return; }
+  const t = parseInt(res.querySelector(".result-num.ok").textContent), w = +weight_.value;
+  const p = Math.round(w * 1.8), fa = Math.round(t * .25 / 9), c = Math.max(0, Math.round((t - p * 4 - fa * 9) / 4)), tot = (p * 4 + fa * 9 + c * 4) || 1;
+  const pc = n => (n / tot * 100).toFixed(1) + "%";
+  res.insertAdjacentHTML("beforeend", `<div class="col-12"><div class="ff-card"><b>Suggested macro split</b>
+    <div class="macro-bar"><i class="p" style="--w:${pc(p * 4)}"></i><i class="c" style="--w:${pc(c * 4)}"></i><i class="f" style="--w:${pc(fa * 9)}"></i></div>
+    <div class="d-flex justify-content-between small muted mt-2"><span style="color:var(--or)">Protein ${p} g</span><span style="color:var(--ok)">Carbs ${c} g</span><span>Fat ${fa} g</span></div>
+    <p class="small muted mb-0 mt-2">Illustrative split: ~1.8 g protein per kg, ~25% of calories from fat, the rest carbs.</p></div></div>`);
+  res.querySelectorAll(".result-num").forEach(countUp);
+  res.scrollIntoView({behavior: "smooth", block: "nearest"});
+});
+
+</script>
+</body></html>
